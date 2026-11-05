@@ -1,0 +1,30 @@
+name: Copilot echo
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Text for Copilot to echo'
+        required: true
+        default: 'Hello, world'
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+
+      - name: Ask Copilot to echo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESSAGE: ${{ inputs.message }}
+        run: copilot -p "Reply with exactly this text and nothing else: $MESSAGE" --yolo
