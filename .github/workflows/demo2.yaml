@@ -28,4 +28,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MESSAGE: ${{ inputs.message || 'Hello from a push' }}
-        run: copilot -p "Reply with exactly this text and nothing else: $MESSAGE" --yolo
+        run: |
+          copilot -p "Reply with exactly this text and nothing else: $MESSAGE" --yolo
